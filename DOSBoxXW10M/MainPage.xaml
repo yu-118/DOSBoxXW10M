@@ -1,0 +1,501 @@
+﻿<Page
+    x:Class="DOSBoxXW10M.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- M2 disk mount toolbar.  IsTabStop=False so Space/Enter
+             keep going to the guest instead of re-clicking buttons
+             (Tiny8086W10M lesson). -->
+        <!-- patch52: one root menu button (yu request).  The
+             upstream nine menus plus 拡張設定 are submenus of
+             this button's MenuFlyout (built in code-behind,
+             BuildMenuBar); status text takes the rest of the
+             bar.  44 DIP minimum height keeps the button easy
+             to tap on the NEO portrait screen. -->
+        <!-- patch39: x:Name for メニューバー表示切替 (showmenu);
+             hiding collapses this whole bar, status included. -->
+        <Grid x:Name="MenuBarGrid" Grid.Row="0" Background="#FF222222">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="MenuButton" Grid.Column="0"
+                    Content="メニュー" IsTabStop="False"
+                    MinWidth="104" MinHeight="44"
+                    Margin="4,2,4,2" Padding="18,8,18,8"
+                    FontSize="16"
+                    Background="#FF333333" Foreground="White"
+                    BorderBrush="#FF555555" BorderThickness="1"/>
+            <TextBlock x:Name="Status" Grid.Column="1" Text="起動中..."
+                       Foreground="White" VerticalAlignment="Center"
+                       Margin="8,0,8,0"
+                       TextTrimming="CharacterEllipsis"/>
+        </Grid>
+        <!-- Pointer handlers attach to GuestArea (not the page) so
+             toolbar clicks do not leak into the guest mouse.
+             patch29: the virtual keyboard floats over the guest in
+             a Canvas overlay (same cell, after GuestArea).  The
+             Canvas has no Background, so it is not hit-testable
+             itself and guest clicks pass through around the panel;
+             the panel is a sibling of GuestArea, so pointer events
+             on it never reach the guest mouse handlers. -->
+        <Grid Grid.Row="1">
+            <Grid x:Name="GuestArea" Background="Black">
+                <!-- patch39: size/position are set in code
+                     (UpdateScreenRect: aspect ratio, overscan,
+                     integer scaler, rotation); Stretch=Fill
+                     because the element box already carries the
+                     target aspect. -->
+                <Image x:Name="Screen" Stretch="Fill"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+            </Grid>
+            <Canvas x:Name="KeyboardCanvas">
+                <!-- Position/size are set in code (Canvas.Left/Top,
+                     Width/Height) and persisted in LocalSettings.
+                     Semi-transparent so the guest stays partly
+                     visible behind it. -->
+                <Border x:Name="KeyboardFloat" Visibility="Collapsed"
+                        Background="#FF111111" BorderBrush="#FF555555"
+                        BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <!-- Drag handle: move the panel. -->
+                        <Border x:Name="KeyboardHandle" Grid.Row="0" Tag="move"
+                                Background="#FF333333" Height="28">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="KeyboardHandleText" Grid.Column="0" Text="キーボード（ドラッグで移動）" Tag="move"
+                                           Foreground="#FFCCCCCC" FontSize="12"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                                <!-- patch59: dock toggle (float <-> bottom dock) -->
+                                <Button x:Name="KeyboardDockButton" Grid.Column="1"
+                                        Content="ドック" IsTabStop="False"
+                                        FontSize="12" Height="28"
+                                        Padding="10,0,10,0"
+                                        Background="#FF333333" Foreground="White"
+                                        BorderBrush="#FF555555" BorderThickness="1"/>
+                            </Grid>
+                        </Border>
+                        <!-- patch28: keys built in code-behind
+                             (BuildVirtualKeyboard), star-weighted
+                             rows/columns follow the panel size. -->
+                        <Grid Grid.Row="1" x:Name="KeyboardPanel"/>
+                        <!-- patch60: resize grip in its own 24 DIP
+                             footer strip below the keys (was a
+                             44x44 overlay on the bottom-right keys).
+                             The whole strip is the drag target, so
+                             it stays easy to grab by touch while
+                             never covering a key. -->
+                        <Border x:Name="KeyboardResizeGrip" Grid.Row="2" Tag="resize"
+                                Height="24"
+                                Background="#FF222222">
+                            <TextBlock x:Name="KeyboardGripText" Text="サイズ変更 ◢" Tag="resize" Foreground="#FF888888"
+                                       FontSize="11"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,4,0"/>
+                        </Border>
+                    </Grid>
+                </Border>
+                <!-- patch38: floating touchpad, same Canvas overlay
+                     and move/resize scheme as the keyboard panel
+                     (position/size set in code, persisted in
+                     LocalSettings).  Gestures are handled on
+                     TouchpadSurface only; the handle/grip/buttons
+                     are siblings of the surface, so their pointer
+                     events never become touchpad gestures.  The
+                     left/right hold buttons live in the panel, so
+                     they move/resize with it; hold one with one
+                     finger and drag the surface with another. -->
+                <Border x:Name="TouchpadFloat" Visibility="Collapsed"
+                        Background="#FF111111" BorderBrush="#FF555555"
+                        BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <!-- Drag handle: move the panel. -->
+                        <Border x:Name="TouchpadHandle" Grid.Row="0" Tag="move"
+                                Background="#FF333333" Height="28">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TouchpadHandleText" Grid.Column="0" Text="タッチパッド（ドラッグで移動）" Tag="move"
+                                           Foreground="#FFCCCCCC" FontSize="12"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0,0,0"/>
+                                <!-- patch59: dock toggle (float <-> bottom dock) -->
+                                <Button x:Name="TouchpadDockButton" Grid.Column="1"
+                                        Content="ドック" IsTabStop="False"
+                                        FontSize="12" Height="28"
+                                        Padding="10,0,10,0"
+                                        Background="#FF333333" Foreground="White"
+                                        BorderBrush="#FF555555" BorderThickness="1"/>
+                            </Grid>
+                        </Border>
+                        <!-- Gesture surface.  Background is required
+                             for hit testing; keep it translucent so
+                             the guest stays partly visible. -->
+                        <Border x:Name="TouchpadSurface" Grid.Row="1"
+                                Background="#FFFFFFFF"
+                                BorderBrush="#FF444444"
+                                BorderThickness="0,1,0,1">
+                            <TextBlock x:Name="TouchpadHintText" Text="ドラッグ=移動　タップ=左　長押し=右"
+                                       Foreground="#FFD0D0D0" FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"/>
+                        </Border>
+                        <!-- Holdable mouse buttons (long-press is
+                             right-click, so left-hold needs a real
+                             button).  Stretch with the panel.
+                             patch61: height 52 -> 40 DIP and row
+                             margin 4 -> 2 vertical (row total
+                             60 -> 44 DIP); the freed 16 DIP go to
+                             the gesture surface (the * row above),
+                             in both floating and docked layouts.
+                             40 DIP is still a comfortable touch
+                             target for a hold button. -->
+                        <Grid Grid.Row="2" Margin="4,2,4,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="MouseLeftButton" Grid.Column="0"
+                                    Content="左" Height="40" FontSize="14"
+                                    Padding="0"
+                                    Margin="0,0,4,0" IsTabStop="False"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#FF333333" Foreground="White"/>
+                            <Button x:Name="MouseRightButton" Grid.Column="1"
+                                    Content="右" Height="40" FontSize="14"
+                                    Padding="0"
+                                    IsTabStop="False"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#FF333333" Foreground="White"/>
+                        </Grid>
+                        <!-- patch60: resize grip in its own 24 DIP
+                             footer strip below the buttons (was a
+                             44x44 overlay on the gesture surface),
+                             same scheme as the keyboard panel.  The
+                             whole strip is the drag target. -->
+                        <Border x:Name="TouchpadResizeGrip" Grid.Row="3" Tag="resize"
+                                Height="24"
+                                Background="#FF222222">
+                            <TextBlock x:Name="TouchpadGripText" Text="サイズ変更 ◢" Tag="resize" Foreground="#FF888888"
+                                       FontSize="11"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,4,0"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Canvas>
+            <!-- patch42: empty disk image creation overlay
+                 (upstream MakeDiskImage dialog equivalent).
+                 Sibling of GuestArea like ConfigPanel; physical
+                 keys are suppressed while open.  Size/type and
+                 mount-drive ComboBoxes are filled in code-behind
+                 with ComboBoxItem (patch34 lesson). -->
+            <Border x:Name="CreatePanel" Visibility="Collapsed"
+                    Background="#FF141414" BorderBrush="#FF555555"
+                    BorderThickness="1" Margin="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" MaxWidth="520">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid x:Name="CreateHeader" Grid.Row="0" Background="#FF333333">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="CreateTitle" Grid.Column="0"
+                                   Text="空ディスクのイメージを作成"
+                                   Foreground="White" FontSize="20"
+                                   VerticalAlignment="Center"
+                                   Margin="10,6,0,6"/>
+                        <Button x:Name="CreateCloseButton" Grid.Column="1"
+                                Content="閉じる" IsTabStop="False"
+                                FontSize="17"
+                                Margin="4" Padding="18,8,18,8"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="10,10,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="CreateNameLabel" Grid.Column="0" Text="ファイル名"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+                        <TextBox x:Name="CreateNameBox" Grid.Column="1"
+                                 Text="IMGMAKE.IMG"/>
+                    </Grid>
+                    <Grid Grid.Row="2" Margin="10,8,10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="CreateTypeLabel" Grid.Column="0" Text="サイズ"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,8,0"/>
+                        <ComboBox x:Name="CreateTypeBox" Grid.Column="1"
+                                  HorizontalAlignment="Stretch"/>
+                    </Grid>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal"
+                                Margin="10,8,10,0">
+                        <CheckBox x:Name="CreateFormatBox"
+                                  Content="FATフォーマットする"
+                                  IsChecked="True" IsTabStop="False"
+                                  Foreground="White"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,12,0"/>
+                        <CheckBox x:Name="CreateMountBox"
+                                  Content="作成後にマウント"
+                                  IsChecked="True" IsTabStop="False"
+                                  Foreground="White"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,8,0"/>
+                        <ComboBox x:Name="CreateDriveBox"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="CreateNote" Grid.Row="4" Margin="10,8,10,4"
+                               Foreground="#FFD0D0D0" FontSize="14"
+                               TextWrapping="Wrap"
+                               Text="LocalFolder\disks に作成します（既存ファイルは上書きしません）。フォーマットなしの場合はゲストで FDISK / FORMAT してください。"/>
+                    <StackPanel Grid.Row="5" Orientation="Horizontal"
+                                Margin="10,0,10,10">
+                        <Button x:Name="CreateOkButton" Content="作成"
+                                IsTabStop="False" Margin="0,0,8,0"
+                                Padding="16,6,16,6"/>
+                        <Button x:Name="CreateCancelButton"
+                                Content="キャンセル" IsTabStop="False"
+                                Padding="12,6,12,6"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- patch42: drive / IDE information overlay
+                 (upstream ShowDriveNumber / ShowIDEInfo / drive
+                 information dialogs).  Text is filled from
+                 Host_InfoCopy, polled in OnTick. -->
+            <Border x:Name="InfoPanel" Visibility="Collapsed"
+                    Background="#FF141414" BorderBrush="#FF555555"
+                    BorderThickness="1" Margin="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid x:Name="InfoHeader" Grid.Row="0" Background="#FF333333">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="InfoTitle" Grid.Column="0"
+                                   Text="ドライブ情報"
+                                   Foreground="White" FontSize="20"
+                                   VerticalAlignment="Center"
+                                   Margin="10,6,0,6"/>
+                        <Button x:Name="InfoCloseButton" Grid.Column="1"
+                                Content="閉じる" IsTabStop="False"
+                                FontSize="17"
+                                Margin="4" Padding="18,8,18,8"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" Margin="10"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="InfoText" Foreground="White"
+                                   FontFamily="Consolas" FontSize="13"
+                                   Text="取得中..."/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <!-- patch63: quick launch confirmation overlay
+                 (upstream クイック起動...).  Shown after the
+                 picked file is copied into the container;
+                 primary button label depends on the kind
+                 (実行 / マウントしてDIR表示 /
+                 マウントしてSETUP実行 / ブート).
+                 Square, opaque; colors set by ApplyTheme;
+                 physical keys suppressed while open. -->
+            <Border x:Name="QuickPanel" Visibility="Collapsed"
+                    Background="#FF141414" BorderBrush="#FF555555"
+                    BorderThickness="1" Margin="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" MaxWidth="560">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid x:Name="QuickHeader" Grid.Row="0" Background="#FF333333">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="QuickTitle" Grid.Column="0"
+                                   Text="クイック起動"
+                                   Foreground="White" FontSize="20"
+                                   VerticalAlignment="Center"
+                                   Margin="10,6,0,6"/>
+                        <Button x:Name="QuickCloseButton" Grid.Column="1"
+                                Content="閉じる" IsTabStop="False"
+                                FontSize="17"
+                                Margin="4" Padding="18,8,18,8"/>
+                    </Grid>
+                    <TextBlock x:Name="QuickFileText" Grid.Row="1"
+                               Margin="10,10,10,0" Foreground="White"
+                               FontSize="17" TextWrapping="Wrap"
+                               Text=""/>
+                    <TextBlock x:Name="QuickNote" Grid.Row="2"
+                               Margin="10,8,10,4"
+                               Foreground="#FFD0D0D0" FontSize="14"
+                               TextWrapping="Wrap"
+                               Text=""/>
+                    <StackPanel Grid.Row="3" Orientation="Horizontal"
+                                Margin="10,4,10,10">
+                        <Button x:Name="QuickPrimaryButton"
+                                Content="実行" IsTabStop="False"
+                                FontSize="17" Margin="0,0,8,0"
+                                Padding="16,8,16,8"/>
+                        <Button x:Name="QuickMountButton"
+                                Content="マウントのみ" IsTabStop="False"
+                                FontSize="17" Margin="0,0,8,0"
+                                Padding="16,8,16,8"/>
+                        <Button x:Name="QuickCancelButton"
+                                Content="キャンセル" IsTabStop="False"
+                                FontSize="17"
+                                Padding="12,8,12,8"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- patch53: transient hint shown for 3 s after the
+                 menu bar is hidden (root flyout head item or
+                 video-menu toggle), telling how to reveal it.
+                 IsHitTestVisible=False so it never eats guest
+                 pointer input; square and opaque (yu: no
+                 rounded corners / transparency); colors are
+                 set by ApplyTheme. -->
+            <Border x:Name="MenuHint" Visibility="Collapsed"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="8,8,8,0" Padding="14,8,14,8"
+                    Background="#FF222222" BorderBrush="#FF555555"
+                    BorderThickness="1">
+                <TextBlock x:Name="MenuHintText"
+                           Text="メニューバーを隠しました — 画面上端をタップ／ホバーで再表示"
+                           Foreground="White" FontSize="15"
+                           TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+            <!-- patch45: configuration tool, full screen
+                 (yu: no need to look like a window).  Child of
+                 the outer Grid spanning both rows, so it covers
+                 the menu bar too; pointer events never reach the
+                 guest mouse and physical keys are suppressed in
+                 code-behind while it is open.  Square, opaque. -->
+            <Border x:Name="ConfigPanel" Visibility="Collapsed"
+                    Grid.Row="0" Grid.RowSpan="2"
+                    Background="#FF141414">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ConfigTitle" Grid.Column="0"
+                                   Text="設定ツール"
+                                   Foreground="White" FontSize="20"
+                                   VerticalAlignment="Center"
+                                   Margin="10,6,0,6"/>
+                        <Button x:Name="ConfigCloseButton" Grid.Column="1"
+                                Content="閉じる" IsTabStop="False"
+                                FontSize="17"
+                                Margin="4" Padding="18,8,18,8"/>
+                    </Grid>
+                    <TextBox x:Name="ConfigSearchBox" Grid.Row="1"
+                             PlaceholderText="プロパティ検索"
+                             FontSize="18" MinHeight="48"
+                             Margin="8,8,8,0"/>
+                    <!-- patch44: sections as a button list (left),
+                         properties right.  Square, opaque. -->
+                    <Grid Grid.Row="2" Margin="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ScrollViewer Grid.Column="0" Margin="0,0,8,0"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollMode="Disabled">
+                            <StackPanel x:Name="ConfigSectionPanel"/>
+                        </ScrollViewer>
+                        <ScrollViewer Grid.Column="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollMode="Disabled">
+                            <StackPanel x:Name="ConfigPropsPanel"/>
+                        </ScrollViewer>
+                    </Grid>
+                    <TextBlock x:Name="ConfigNote" Grid.Row="3" Margin="10,0,10,4"
+                               Foreground="#FFD0D0D0" FontSize="14"
+                               TextWrapping="Wrap"
+                               Text="注: メニューのサウンドデバイスは次回起動時に上書きされます。「要再起動」の項目は保存して再起動してください。"/>
+                    <StackPanel Grid.Row="4" Orientation="Horizontal"
+                                Margin="8,0,8,8">
+                        <Button x:Name="ConfigApplyButton" Content="適用"
+                                IsTabStop="False" Margin="0,0,8,0"
+                                FontSize="17" Padding="24,10,24,10"/>
+                        <Button x:Name="ConfigSaveButton" Content="保存"
+                                IsTabStop="False" Margin="0,0,8,0"
+                                FontSize="17" Padding="24,10,24,10"/>
+                        <CheckBox x:Name="ConfigSaveAllBox" Content="全項目"
+                                  IsChecked="True" IsTabStop="False"
+                                  FontSize="17"
+                                  Foreground="White"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,8,0"/>
+                        <Button x:Name="ConfigOpenFileButton"
+                                Content="設定ファイルを開く"
+                                IsTabStop="False" FontSize="17"
+                                Padding="18,10,18,10"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+    </Grid>
+</Page>

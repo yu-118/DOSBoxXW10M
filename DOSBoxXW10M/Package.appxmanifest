@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap mp rescap">
+
+  <Identity
+    Name="400098bb-90c8-4f79-8d94-66fb4b6125b4"
+    Publisher="CN=yu181"
+    Version="1.2.5.0" />
+
+  <mp:PhoneIdentity PhoneProductId="400098bb-90c8-4f79-8d94-66fb4b6125b4" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+
+  <Properties>
+    <DisplayName>DOSBoxXW10M</DisplayName>
+    <PublisherDisplayName>yu</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="DOSBoxXW10M.App">
+      <uap:VisualElements
+        DisplayName="DOSBoxXW10M"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        Description="DOSBoxXW10M"
+        BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"/>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <!-- JIT (dynamic core): restricted capability for dynamic
+         code generation.  Without it UWP forbids executing
+         generated code and the dynamic core crashes
+         (2026-12-20 Win3.1 setup).  Sideload/dev deploy only;
+         Store submission would need approval. -->
+    <rescap:Capability Name="codeGeneration" />
+  </Capabilities>
+</Package>

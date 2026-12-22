@@ -1,0 +1,52 @@
+# Visual Studio / UWP build output (anchored: core/src/debug and .../x86 are sources)
+/.vs/
+/Debug/
+/Release/
+/ARM/
+/ARM64/
+/x64/
+/x86/
+/Win32/
+/DOSBoxXW10M/Debug/
+/DOSBoxXW10M/Release/
+/DOSBoxXW10M/ARM/
+/DOSBoxXW10M/ARM64/
+/DOSBoxXW10M/x64/
+/DOSBoxXW10M/x86/
+/DOSBoxXW10M/Win32/
+/DOSBoxXW10M/bin/
+/DOSBoxXW10M/obj/
+ipch/
+Generated Files/
+AppPackages/
+BundleArtifacts/
+TestResults/
+
+# User-specific files
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
+*.log
+
+# Signing / store association (never publish private keys)
+*.pfx
+*.snk
+*.key
+Package.StoreAssociation.xml
+
+# Packaged app output
+*.appx
+*.appxbundle
+*.appxupload
+*.appxsym
+*.msix
+*.msixbundle
+*.msixupload
+*.msixsym
+
+# Stray archives / test images in the project folder
+/DOSBoxXW10M/*.zip
+/DOSBoxXW10M/*.dat

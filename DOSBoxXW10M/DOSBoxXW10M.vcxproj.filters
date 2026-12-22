@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Common">
+      <UniqueIdentifier>516eb690-90cd-49e9-a7c8-4c56f0904bd5</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Assets">
+      <UniqueIdentifier>a6d2a36b-72c7-401d-8422-4ed41675b380</UniqueIdentifier>
+      <Extensions>bmp;fbx;gif;jpg;jpeg;tga;tiff;tif;png</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="core\src\builtin\25_com.cpp" />
+    <ClCompile Include="core\src\builtin\28_com.cpp" />
+    <ClCompile Include="core\src\builtin\4dos.cpp" />
+    <ClCompile Include="core\src\builtin\50_com.cpp" />
+    <ClCompile Include="core\src\builtin\append_exe.cpp" />
+    <ClCompile Include="core\src\builtin\buffers_com.cpp" />
+    <ClCompile Include="core\src\builtin\cdplay.cpp" />
+    <ClCompile Include="core\src\builtin\chkdsk_exe.cpp" />
+    <ClCompile Include="core\src\builtin\cwsdpmi_exe.cpp" />
+    <ClCompile Include="core\src\builtin\debug_exe.cpp" />
+    <ClCompile Include="core\src\builtin\defrag_exe.cpp" />
+    <ClCompile Include="core\src\builtin\device_com.cpp" />
+    <ClCompile Include="core\src\builtin\dos32a_exe.cpp" />
+    <ClCompile Include="core\src\builtin\dos4gw_exe.cpp" />
+    <ClCompile Include="core\src\builtin\dosidle_exe.cpp" />
+    <ClCompile Include="core\src\builtin\dosmid.cpp" />
+    <ClCompile Include="core\src\builtin\dsxmenu_exe_pc.cpp" />
+    <ClCompile Include="core\src\builtin\diskcopy_exe.cpp" />
+    <ClCompile Include="core\src\builtin\edit_com.cpp" />
+    <ClCompile Include="core\src\builtin\emsmagic.cpp" />
+    <ClCompile Include="core\src\builtin\eval.cpp" />
+    <ClCompile Include="core\src\builtin\fc_exe.cpp" />
+    <ClCompile Include="core\src\builtin\fcbs_com.cpp" />
+    <ClCompile Include="core\src\builtin\files_com.cpp" />
+    <ClCompile Include="core\src\builtin\fdisk_exe.cpp" />
+    <ClCompile Include="core\src\builtin\find_exe.cpp" />
+    <ClCompile Include="core\src\builtin\format_exe.cpp" />
+    <ClCompile Include="core\src\builtin\hexmem16_exe.cpp" />
+    <ClCompile Include="core\src\builtin\hexmem32_exe.cpp" />
+    <ClCompile Include="core\src\builtin\ipsmake.cpp" />
+    <ClCompile Include="core\src\builtin\ipspatch.cpp" />
+    <ClCompile Include="core\src\builtin\lastdriv_com.cpp" />
+    <ClCompile Include="core\src\builtin\mem_com.cpp" />
+    <ClCompile Include="core\src\builtin\move_exe.cpp" />
+    <ClCompile Include="core\src\builtin\mpxplay.cpp" />
+    <ClCompile Include="core\src\builtin\print_com.cpp" />
+    <ClCompile Include="core\src\builtin\replace_exe.cpp" />
+    <ClCompile Include="core\src\builtin\shutdown.cpp" />
+    <ClCompile Include="core\src\builtin\sort_exe.cpp" />
+    <ClCompile Include="core\src\builtin\sys_com.cpp" />
+    <ClCompile Include="core\src\builtin\textutil.cpp" />
+    <ClCompile Include="core\src\builtin\xcopy_exe.cpp" />
+    <ClCompile Include="core\src\builtin\zip.cpp" />
+    <ClCompile Include="core\src\cpu\callback.cpp" />
+    <ClCompile Include="core\src\cpu\core_dynrec.cpp" />
+    <ClCompile Include="core\src\cpu\core_dyn_x86.cpp" />
+    <ClCompile Include="core\src\cpu\core_full.cpp" />
+    <ClCompile Include="core\src\cpu\core_normal.cpp" />
+    <ClCompile Include="core\src\cpu\core_normal_286.cpp" />
+    <ClCompile Include="core\src\cpu\core_normal_8086.cpp" />
+    <ClCompile Include="core\src\cpu\core_prefetch.cpp" />
+    <ClCompile Include="core\src\cpu\core_prefetch_286.cpp" />
+    <ClCompile Include="core\src\cpu\core_prefetch_8086.cpp" />
+    <ClCompile Include="core\src\cpu\core_simple.cpp" />
+    <ClCompile Include="core\src\cpu\cpu.cpp" />
+    <ClCompile Include="core\src\cpu\flags.cpp" />
+    <ClCompile Include="core\src\cpu\mmx.cpp" />
+    <ClCompile Include="core\src\cpu\modrm.cpp" />
+    <ClCompile Include="core\src\cpu\paging.cpp" />
+    <ClCompile Include="core\src\dosbox.cpp" />
+    <ClCompile Include="core\src\dos\cdrom.cpp" />
+    <ClCompile Include="core\src\dos\cdrom_image.cpp" />
+    <ClCompile Include="core\src\dos\dos.cpp" />
+    <ClCompile Include="core\src\dos\dos_classes.cpp" />
+    <ClCompile Include="core\src\dos\dos_devices.cpp" />
+    <ClCompile Include="core\src\dos\dos_execute.cpp" />
+    <ClCompile Include="core\src\dos\dos_files.cpp" />
+    <ClCompile Include="core\src\dos\dos_ioctl.cpp" />
+    <ClCompile Include="core\src\dos\dos_keyboard_layout.cpp" />
+    <ClCompile Include="core\src\dos\dos_memory.cpp" />
+    <ClCompile Include="core\src\dos\dos_misc.cpp" />
+    <ClCompile Include="core\src\dos\dos_utf8names.cpp" />
+    <ClCompile Include="core\src\dos\dos_mscdex.cpp" />
+    <ClCompile Include="core\src\dos\dos_programs.cpp" />
+    <ClCompile Include="core\src\dos\dos_tables.cpp" />
+    <ClCompile Include="core\src\dos\drives.cpp" />
+    <ClCompile Include="core\src\dos\drive_cache.cpp" />
+    <ClCompile Include="core\src\dos\drive_fat.cpp" />
+    <ClCompile Include="core\src\dos\drive_iso.cpp" />
+    <ClCompile Include="core\src\dos\drive_local.cpp" />
+    <ClCompile Include="core\src\dos\drive_overlay.cpp" />
+    <ClCompile Include="core\src\dos\drive_physfs.cpp" />
+    <ClCompile Include="core\src\dos\drive_virtual.cpp" />
+    <ClCompile Include="core\src\dos\eltorito.cpp" />
+    <ClCompile Include="core\src\fpu\fpu.cpp" />
+    <ClCompile Include="core\src\fpu\fpu_float80.cpp" />
+    <ClCompile Include="core\src\fpu\fpu_helpers.cpp" />
+    <ClCompile Include="core\src\hardware\8255.cpp" />
+    <ClCompile Include="core\src\hardware\cqm.c" />
+    <ClCompile Include="core\src\hardware\imfc.cpp" />
+    <ClCompile Include="core\src\hardware\imfc_rom.c" />
+    <ClCompile Include="core\src\hardware\mame\fmopl.cpp" />
+    <ClCompile Include="core\src\hardware\mame\saa1099.cpp" />
+    <ClCompile Include="core\src\hardware\mame\sn76496.cpp" />
+    <ClCompile Include="core\src\hardware\mame\ymdeltat.cpp" />
+    <ClCompile Include="core\src\hardware\mame\ymf262.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\serialfile.cpp" />
+    <ClCompile Include="core\src\ints\bios_memdisk.cpp" />
+    <ClCompile Include="core\src\ints\bios_vhd.cpp" />
+    <ClCompile Include="core\src\ints\int_dosv.cpp" />
+    <ClCompile Include="core\src\misc\iconvpp.cpp" />
+    <ClCompile Include="core\src\misc\localpipe.cpp" />
+    <ClCompile Include="core\src\misc\mkdir_p.cpp" />
+    <ClCompile Include="core\src\misc\shiftjis.cpp" />
+    <ClCompile Include="core\src\hardware\adlib.cpp" />
+    <ClCompile Include="core\src\hardware\cmos.cpp" />
+    <ClCompile Include="core\src\hardware\cs4231.cpp" />
+    <ClCompile Include="core\src\hardware\emu8k.cpp" />
+    <ClCompile Include="core\src\hardware\dbopl.cpp" />
+    <ClCompile Include="core\src\hardware\disney.cpp" />
+    <ClCompile Include="core\src\hardware\pas.cpp" />
+    <ClCompile Include="core\src\hardware\dma.cpp" />
+    <ClCompile Include="core\src\hardware\dongle.cpp" />
+    <ClCompile Include="core\src\hardware\esfmu\esfm.c" />
+    <ClCompile Include="core\src\hardware\esfmu\esfm_registers.c" />
+    <ClCompile Include="core\src\hardware\floppy.cpp" />
+    <ClCompile Include="core\src\hardware\gameblaster.cpp" />
+    <ClCompile Include="core\src\hardware\gus.cpp" />
+    <ClCompile Include="core\src\hardware\hardopl.cpp" />
+    <ClCompile Include="core\src\hardware\hardware.cpp" />
+    <ClCompile Include="core\src\hardware\ide.cpp" />
+    <ClCompile Include="core\src\hardware\innova.cpp" />
+    <ClCompile Include="core\src\hardware\iohandler.cpp" />
+    <ClCompile Include="core\src\hardware\joystick.cpp" />
+    <ClCompile Include="core\src\hardware\keyboard.cpp" />
+    <ClCompile Include="core\src\hardware\memory.cpp" />
+    <ClCompile Include="core\src\hardware\mixer.cpp" />
+    <ClCompile Include="core\src\hardware\mpu401.cpp" />
+    <ClCompile Include="core\src\hardware\nukedopl.cpp" />
+    <ClCompile Include="core\src\hardware\opl.cpp" />
+    <ClCompile Include="core\src\hardware\pci_bus.cpp" />
+    <ClCompile Include="core\src\hardware\pcspeaker.cpp" />
+    <ClCompile Include="core\src\hardware\pic.cpp" />
+    <ClCompile Include="core\src\hardware\ps1_sound.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\envelope.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\extfilt.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\filter.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\pot.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\sid.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\version.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\voice.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave6581_PST.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave6581_PS_.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave6581_P_T.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave6581__ST.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave8580_PST.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave8580_PS_.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave8580_P_T.cpp" />
+    <ClCompile Include="core\src\hardware\reSID\wave8580__ST.cpp" />
+    <ClCompile Include="core\src\hardware\sblaster.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\misc_util.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\serialdummy.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\seriallog.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\serialmouse.cpp" />
+    <ClCompile Include="core\src\hardware\serialport\serialport.cpp" />
+    <ClCompile Include="core\src\hardware\tandy_sound.cpp" />
+    <ClCompile Include="core\src\hardware\timer.cpp" />
+    <ClCompile Include="core\src\hardware\vga.cpp" />
+    <ClCompile Include="core\src\hardware\vga_attr.cpp" />
+    <ClCompile Include="core\src\hardware\vga_crtc.cpp" />
+    <ClCompile Include="core\src\hardware\vga_dac.cpp" />
+    <ClCompile Include="core\src\hardware\vga_draw.cpp" />
+    <ClCompile Include="core\src\hardware\vga_gfx.cpp" />
+    <ClCompile Include="core\src\hardware\vga_memory.cpp" />
+    <ClCompile Include="core\src\hardware\vga_misc.cpp" />
+    <ClCompile Include="core\src\hardware\vga_other.cpp" />
+    <ClCompile Include="core\src\hardware\vga_paradise.cpp" />
+    <ClCompile Include="core\src\hardware\vga_ati.cpp" />
+    <ClCompile Include="core\src\hardware\vga_s3.cpp" />
+    <ClCompile Include="core\src\hardware\vga_s3d.cpp" />
+    <ClCompile Include="core\src\hardware\vga_seq.cpp" />
+    <ClCompile Include="core\src\hardware\vga_tseng.cpp" />
+    <ClCompile Include="core\src\hardware\vga_xga.cpp" />
+    <ClCompile Include="core\src\hardware\wss.cpp" />
+    <ClCompile Include="core\src\hardware\voodoo.cpp" />
+    <ClCompile Include="core\src\hardware\voodoo_emu.cpp" />
+    <ClCompile Include="core\src\hardware\voodoo_interface.cpp" />
+    <ClCompile Include="core\src\hardware\glide.cpp" />
+    <ClCompile Include="core\src\ints\bios.cpp" />
+    <ClCompile Include="core\src\ints\bios_disk.cpp" />
+    <ClCompile Include="core\src\ints\bios_int13.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_d88.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_emptydrive.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_int13.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_msdosblockdev.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_nfd.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_teledisk.cpp" />
+    <ClCompile Include="core\src\ints\imagedisk_vfd.cpp" />
+    <ClCompile Include="core\src\ints\bios_keyboard.cpp" />
+    <ClCompile Include="core\src\ints\ems.cpp" />
+    <ClCompile Include="core\src\ints\int10.cpp" />
+    <ClCompile Include="core\src\ints\int10_char.cpp" />
+    <ClCompile Include="core\src\ints\int10_memory.cpp" />
+    <ClCompile Include="core\src\ints\int10_misc.cpp" />
+    <ClCompile Include="core\src\ints\int10_modes.cpp" />
+    <ClCompile Include="core\src\ints\int10_pal.cpp" />
+    <ClCompile Include="core\src\ints\int10_put_pixel.cpp" />
+    <ClCompile Include="core\src\ints\int10_vesa.cpp" />
+    <ClCompile Include="core\src\ints\int10_video_state.cpp" />
+    <ClCompile Include="core\src\ints\int10_vptable.cpp" />
+    <ClCompile Include="core\src\ints\mouse.cpp" />
+    <ClCompile Include="core\src\ints\xms.cpp" />
+    <ClCompile Include="core\src\misc\clipboard.cpp" />
+    <ClCompile Include="core\src\misc\cross.cpp" />
+    <ClCompile Include="core\src\misc\messages.cpp" />
+    <ClCompile Include="core\src\misc\programs.cpp" />
+    <ClCompile Include="core\src\ints\qcow2_disk.cpp" />
+    <ClCompile Include="core\src\misc\regionalloctracking.cpp" />
+    <ClCompile Include="core\src\misc\savestates.cpp" />
+    <ClCompile Include="core\src\misc\setup.cpp" />
+    <ClCompile Include="core\src\misc\support.cpp" />
+    <ClCompile Include="core\src\shell\shell.cpp" />
+    <ClCompile Include="core\src\shell\shell_batch.cpp" />
+    <ClCompile Include="core\src\shell\shell_cmds.cpp" />
+    <ClCompile Include="core\src\shell\shell_misc.cpp" />
+    <ClCompile Include="core\host\host_main.cpp" />
+    <ClCompile Include="core\host\host_render.cpp" />
+    <ClCompile Include="core\host\host_stubs.cpp" />
+    <ClCompile Include="core\host\host_link_stubs.cpp" />
+    <ClCompile Include="core\host\host_menu.cpp" />
+    <ClCompile Include="core\host\host_sdl_shim.cpp" />
+    <ClCompile Include="core\host\host_win32_shim.cpp" />
+    <ClCompile Include="core\vs\zlib\adler32.c" />
+    <ClCompile Include="core\vs\zlib\compress.c" />
+    <ClCompile Include="core\vs\zlib\crc32.c" />
+    <ClCompile Include="core\vs\zlib\deflate.c" />
+    <ClCompile Include="core\vs\zlib\infback.c" />
+    <ClCompile Include="core\vs\zlib\inffast.c" />
+    <ClCompile Include="core\vs\zlib\inflate.c" />
+    <ClCompile Include="core\vs\zlib\inftrees.c" />
+    <ClCompile Include="core\vs\zlib\trees.c" />
+    <ClCompile Include="core\vs\zlib\uncompr.c" />
+    <ClCompile Include="core\vs\zlib\zutil.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\LockScreenLogo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\SplashScreen.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square150x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\StoreLogo.png">
+      <Filter>Assets</Filter>
+    </Image>
+    <Image Include="Assets\Wide310x150Logo.scale-200.png">
+      <Filter>Assets</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <AppxManifest Include="Package.appxmanifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="MainPage.xaml" />
+  </ItemGroup>
+</Project>
