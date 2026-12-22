@@ -14,7 +14,7 @@ DOSBox-X のエミュレーションコアを Windows 10 Mobile / UWP 向けに�
 - DOSBox-X コアによる DOS / Windows 3.1 / Windows 95 の実行
 - PC-98 互換モード（FreeDOS(98) 起動確認済み）
 - DOS/V モード
-- JIT（dynamic_rec）対応。`codeGeneration` 制限付き機能を使うため、サイドロード／開発者モードでの利用を想定
+- JIT（dynamic_rec）対応。`codeGeneration` 制限付き機能を使うため、Interop Unlock済みでの利用を想定
 - ディスクイメージのマウント・作成・入れ替え（FD / HDD / ISO）、フォルダマウント
 - クイック起動（exe / com / bat / zip / 7z / iso / img を選んで実行・マウント・ブート）
 - 仮想キーボード、フローティング／ドッキング可能なタッチパッド
@@ -27,10 +27,10 @@ DOSBox-X のエミュレーションコアを Windows 10 Mobile / UWP 向けに�
 ## ビルド
 
 1. `DOSBoxXW10M.sln` を Visual Studio 2019 で開く
-2. 構成を選ぶ（PC テストは x86 Debug、NEO 実機は ARM Release）
+2. 構成を選ぶ（PC テストは x86, W10Mでは ARM）
 3. ビルドして配置
 
-JIT を使う場合は、端末が開発者モード（または Interop Unlock）である必要があります。
+JIT を使う場合は、端末がInterop Unlock済みである必要があります。
 
 ## 使い方
 
